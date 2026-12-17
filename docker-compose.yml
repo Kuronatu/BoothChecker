@@ -1,6 +1,8 @@
 services:
   booth-checker:
-    image: ghcr.io/kuronatu/booth-checker:latest
+    build:
+      context: .
+      dockerfile: ./Dockerfile
     volumes:
       - ./version:/root/boothchecker/version
       - ./archive:/root/boothchecker/archive
@@ -35,6 +37,22 @@ services:
 
   chrome:
     image: chromedp/headless-shell:latest
+    command:
+      - --disable-gpu
+      - --disable-software-rasterizer
+      - --disable-webgl
+      - --disable-webgl2
+      - --disable-3d-apis
+      - --disable-vulkan
+      - --disable-features=Vulkan,WebGPU
+      - --disable-dev-shm-usage
+      - --disable-background-networking
+      - --disable-extensions
+      - --disable-sync
+      - --mute-audio
+      - --no-first-run
+      - --enable-logging=stderr
+      - --log-level=3
     restart: unless-stopped
     shm_size: "512m"
     logging:

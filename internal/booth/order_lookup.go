@@ -21,6 +21,19 @@ import (
 
 const orderWaitTimeout = 30 * time.Second
 
+var blockedOrderLookupPatterns = []*network.BlockPattern{
+	{URLPattern: "https://*.youtube.com/*", Block: true},
+	{URLPattern: "https://youtube.com/*", Block: true},
+	{URLPattern: "https://*.youtube-nocookie.com/*", Block: true},
+	{URLPattern: "https://*.googlevideo.com/*", Block: true},
+	{URLPattern: "https://www.google-analytics.com/*", Block: true},
+	{URLPattern: "https://analytics.google.com/*", Block: true},
+	{URLPattern: "https://www.googletagmanager.com/*", Block: true},
+	{URLPattern: "https://www.google.com/g/collect*", Block: true},
+	{URLPattern: "https://*.doubleclick.net/*", Block: true},
+	{URLPattern: "https://connect.facebook.net/*", Block: true},
+}
+
 var reOrderOrGiftURL = regexp.MustCompile(`(?:https://(?:accounts\.)?booth\.pm)?/(orders|gifts)/([\w-]+)`)
 
 type CDPOrderLookup struct {
@@ -55,6 +68,7 @@ func (l *CDPOrderLookup) GetBoothOrderInfo(ctx context.Context, itemNumber strin
 
 	browserCtx, cancelBrowser := chromedp.NewContext(allocCtx)
 	defer cancelBrowser()
+	defer func() { _ = chromedp.Cancel(browserCtx) }()
 
 	pageURL := fmt.Sprintf("https://booth.pm/ko/items/%s", itemNumber)
 	selector := "#js-item-order a[href*='/orders/'], #js-item-gift a[href*='/gifts/']"
@@ -67,6 +81,11 @@ func (l *CDPOrderLookup) GetBoothOrderInfo(ctx context.Context, itemNumber strin
 	if _, err := chromedp.Call(opCtx, network.Enable, network.EnableParams{}); err != nil {
 		return false, "", fmt.Errorf("Chrome network 도메인 활성화 실패: %w", err)
 	}
+	// Best-effort block third-party embeds/analytics (YouTube iframes, GA/GTM)
+	// that are unneeded for order lookup and emit media/CSP warnings in headless-shell.
+	_, _ = chromedp.Call(opCtx, network.SetBlockedURLs, network.SetBlockedURLsParams{
+		URLPatterns: blockedOrderLookupPatterns,
+	})
 	if _, err := chromedp.Call(opCtx, network.SetCookie, network.SetCookieParams{
 		Name:   SessionCookieName,
 		Value:  sessionCookie,
