@@ -43,6 +43,7 @@ jobs:
       contents: read
       packages: write
       attestations: write
+      artifact-metadata: write
       id-token: write
     env:
       # Fork and Dependabot PRs receive a read-only token.
