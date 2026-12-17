@@ -1,5 +1,5 @@
 services:
-  booth-checker:
+  app:
     build:
       context: .
       dockerfile: ./Dockerfile
