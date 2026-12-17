@@ -267,9 +267,10 @@ docker run --rm -v "$PWD":/src -w /src golang:1.26-alpine sh -c "go vet ./... &&
 
 ## 이미지 빌드와 배포
 
-GitHub Actions는 `go vet` 및 `go test -race` 통과 후 단일 이미지 `ghcr.io/kuronatu/booth-checker`를 빌드해 게시합니다.
+GitHub Actions는 `go vet` 및 `go test -race` 통과 후 `linux/amd64`, `linux/arm64` 멀티아키텍처 단일 이미지 `ghcr.io/kuronatu/booth-checker`를 빌드해 게시합니다.
 
-- **`main` 푸시:** `latest`, `sha-<커밋 SHA 앞 7자리>` 태그를 게시합니다.
+- **릴리스 태그 (`v*`, 예: `v2.0.0`):** `2.0.0`, `2.0`, `2`, `latest`(정식 버전), `sha-<커밋 SHA 앞 7자리>` 태그를 게시합니다.
+- **`main` 푸시:** `main`, `latest`, `sha-<커밋 SHA 앞 7자리>` 태그를 게시합니다.
 - **`main` 대상 PR:** 같은 저장소의 PR은 `pr-<PR 번호>` 태그를 게시하며 `latest`를 갱신하지 않습니다.
 - **예약 실행:** 매주 월요일 **09:00 KST, 00:00 UTC**에 베이스 이미지를 최신화해 다시 빌드합니다.
 
