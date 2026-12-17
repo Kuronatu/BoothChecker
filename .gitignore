@@ -1,13 +1,15 @@
 .DS_Store
 .env
 
-__pycache__/
-download/
-process/
-version/
-archive/
-config.json
-changelog
+/boothchecker
+/coverage.out
+/work/
+/download/
+/process/
+/version/
+/archive/
+/config.json
+/changelog
 
 *.code-workspace
 *.png

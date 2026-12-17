@@ -1,24 +1,24 @@
 {
-    "refresh_interval": 600,
-    "archive_retention_days": 30,
-    "selenium_url": "http://chrome:4444/wd/hub",
-    "postgres": {
-        "host": "postgres",
-        "port": 5432,
-        "dbname": "booth",
-        "user": "booth_user",
-        "password": "booth_password"
-    },
-    "discord_api_url": "http://booth-discord:5000",
-    "discord_bot_token": "YOUR_DISCORD_BOT_TOKEN",
-    "gemini_api_key": "YOUR_GEMINI_API_KEY",
-    "gemini_model": "gemini-3.5-flash-lite",
-    "s3":
-        {
-            "endpoint_url": "YOUR_S3_ENDPOINT_URL",
-            "bucket_name": "YOUR_S3_BUCKET_NAME",
-            "bucket_access_url": "YOUR_S3_BUCKET_ACCESS_URL",
-            "access_key_id": "YOUR_S3_ACCESS_KEY_ID",
-            "secret_access_key": "YOUR_S3_SECRET_ACCESS_KEY"
-        }
+  "refresh_interval": 600,
+  "archive_retention_days": 30,
+  "max_workers": 2,
+  "fbx_only": false,
+  "chrome_cdp_url": "http://chrome:9222",
+  "postgres": {
+    "host": "postgres",
+    "port": 5432,
+    "dbname": "booth",
+    "user": "booth_user",
+    "password": "booth_password"
+  },
+  "discord_bot_token": "YOUR_DISCORD_BOT_TOKEN",
+  "gemini_api_key": "YOUR_GEMINI_API_KEY",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "s3": {
+    "endpoint_url": "YOUR_S3_ENDPOINT_URL",
+    "bucket_name": "YOUR_S3_BUCKET_NAME",
+    "bucket_access_url": "YOUR_S3_BUCKET_ACCESS_URL",
+    "access_key_id": "YOUR_S3_ACCESS_KEY_ID",
+    "secret_access_key": "YOUR_S3_SECRET_ACCESS_KEY"
+  }
 }
