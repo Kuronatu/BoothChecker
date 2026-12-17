@@ -1,26 +1,13 @@
 services:
-  booth-checker:
-    image: ghcr.io/kuronatu/booth-checker:latest
+  app:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
     volumes:
       - ./version:/root/boothchecker/version
       - ./archive:/root/boothchecker/archive
       - ./changelog:/root/boothchecker/changelog
-      - ./config.json:/root/boothchecker/config.json
-    depends_on:
-      - booth-discord
-    restart: unless-stopped
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-      
-  booth-discord:
-    image: ghcr.io/kuronatu/booth-discord:latest
-    volumes:
-      - ./version:/root/boothchecker/version
-      - ./changelog:/root/boothchecker/changelog
-      - ./config.json:/root/boothchecker/config.json
+      - ./config.json:/root/boothchecker/config.json:ro
     depends_on:
       - postgres
       - chrome
@@ -49,8 +36,25 @@ services:
         max-file: "3"
 
   chrome:
-    image: selenium/standalone-chrome:latest
+    image: chromedp/headless-shell:latest
+    command:
+      - --disable-gpu
+      - --disable-software-rasterizer
+      - --disable-webgl
+      - --disable-webgl2
+      - --disable-3d-apis
+      - --disable-vulkan
+      - --disable-features=Vulkan,WebGPU
+      - --disable-dev-shm-usage
+      - --disable-background-networking
+      - --disable-extensions
+      - --disable-sync
+      - --mute-audio
+      - --no-first-run
+      - --enable-logging=stderr
+      - --log-level=3
     restart: unless-stopped
+    shm_size: "512m"
     logging:
       driver: "json-file"
       options:

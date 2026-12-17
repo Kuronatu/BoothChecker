@@ -1,6 +1,0 @@
-discord.py
-pytz
-quart
-selenium
-beautifulsoup4
-psycopg[binary]
